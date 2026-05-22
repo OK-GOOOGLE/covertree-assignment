@@ -17,7 +17,9 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "prisma:migrate": "node --env-file=config/local.env node_modules/.bin/prisma migrate dev",
+    "prisma:generate": "node --env-file=config/local.env node_modules/.bin/prisma generate"
   },
   "dependencies": {
     "@nestjs/apollo": "^13.4.2",
@@ -26,6 +28,7 @@
     "@nestjs/core": "^11.0.1",
     "@nestjs/graphql": "^13.4.2",
     "@nestjs/platform-express": "^11.0.1",
+    "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
     "axios": "^1.16.1",
     "graphql": "^16.14.0",
