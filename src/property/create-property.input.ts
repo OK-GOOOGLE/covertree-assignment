@@ -19,4 +19,6 @@ export class CreatePropertyInput {
   @Field()
   @Matches(/^\d{5}$/)
   zipCode: string;
+
+  weatherData: object; // todo
 }
