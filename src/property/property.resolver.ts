@@ -1,8 +1,10 @@
-import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql';
+import type { Property as PropertyEntity } from '@prisma/client';
+import { Args, ID, Mutation, Parent, Query, ResolveField, Resolver } from '@nestjs/graphql';
 
 import { CreatePropertyInput } from './create-property.input';
-import { Property } from './property.model';
 import { PropertyService } from './property.service';
+import { Property } from './models/property.model';
+import { WeatherData } from './models/weather-data.model';
 
 @Resolver(() => Property)
 export class PropertyResolver {
@@ -26,5 +28,10 @@ export class PropertyResolver {
   @Mutation(() => Property)
   deleteProperty(@Args('id', { type: () => ID }) id: string) {
     return this.propertyService.delete(id);
+  }
+
+  @ResolveField('weatherData', () => WeatherData)
+  resolveWeatherData(@Parent() property: PropertyEntity): WeatherData {
+    return property.weatherData as unknown as WeatherData;
   }
 }

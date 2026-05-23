@@ -5,7 +5,7 @@ import axios from 'axios';
 import {
   WeatherstackResponse,
   WeatherstackResult,
-} from './weatherstack.types';
+} from './types/weatherstack.types';
 
 @Injectable()
 export class WeatherstackService {
