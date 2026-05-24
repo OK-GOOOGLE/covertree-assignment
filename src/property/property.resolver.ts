@@ -1,5 +1,5 @@
 import type { Property as PropertyEntity } from '@prisma/client';
-import { Args, ID, Mutation, Parent, Query, ResolveField, Resolver } from '@nestjs/graphql';
+import { Args, ID, Int, Mutation, Parent, Query, ResolveField, Resolver } from '@nestjs/graphql';
 
 import { CreatePropertyInput } from './create-property.input';
 import { PropertyService } from './property.service';
@@ -11,8 +11,11 @@ export class PropertyResolver {
   constructor(private readonly propertyService: PropertyService) {}
 
   @Query(() => [Property], { name: 'properties' })
-  findAll() {
-    return this.propertyService.findAll();
+  findAll(
+    @Args('page', { type: () => Int, nullable: true, defaultValue: 1 }) page: number,
+    @Args('pageSize', { type: () => Int, nullable: true, defaultValue: 20 }) pageSize: number,
+  ) {
+    return this.propertyService.findAll(page, pageSize);
   }
 
   @Query(() => Property, { name: 'property', nullable: true })
@@ -30,8 +33,8 @@ export class PropertyResolver {
     return this.propertyService.delete(id);
   }
 
-  @ResolveField('weatherData', () => WeatherData)
-  resolveWeatherData(@Parent() property: PropertyEntity): WeatherData {
-    return property.weatherData as unknown as WeatherData;
+  @ResolveField('weatherData', () => WeatherData, { nullable: true })
+  resolveWeatherData(@Parent() property: PropertyEntity): WeatherData | null {
+    return property.weatherData as unknown as WeatherData | null;
   }
 }

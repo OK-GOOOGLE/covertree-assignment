@@ -19,14 +19,14 @@ export class Property {
   @Field()
   zipCode: string;
 
-  @Field(() => Float)
-  lat: number;
+  @Field(() => Float, { nullable: true })
+  lat: number | null;
 
-  @Field(() => Float)
-  long: number;
+  @Field(() => Float, { nullable: true })
+  long: number | null;
 
-  @Field(() => WeatherData)
-  weatherData: WeatherData;
+  @Field(() => WeatherData, { nullable: true })
+  weatherData: WeatherData | null;
 
   @Field()
   createdAt: Date;

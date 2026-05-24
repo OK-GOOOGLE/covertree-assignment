@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "properties" ALTER COLUMN "lat" DROP NOT NULL,
+ALTER COLUMN "long" DROP NOT NULL,
+ALTER COLUMN "weatherData" DROP NOT NULL;
