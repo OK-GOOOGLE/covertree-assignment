@@ -25,7 +25,7 @@ export class PropertyService {
   ): Promise<PropertyEntity[]> {
     const where: Prisma.PropertyWhereInput = {
       ...(filter?.city && { city: { contains: filter.city, mode: 'insensitive' } }),
-      ...(filter?.state && { state: filter.state.toUpperCase() }),
+      ...(filter?.state && { state: filter.state }),
       ...(filter?.zipCode && { zipCode: filter.zipCode }),
     };
     
