@@ -1,5 +1,13 @@
 import type { Property as PropertyEntity } from '@prisma/client';
-import { Args, ID, Mutation, Parent, Query, ResolveField, Resolver } from '@nestjs/graphql';
+import {
+  Args,
+  ID,
+  Mutation,
+  Parent,
+  Query,
+  ResolveField,
+  Resolver,
+} from '@nestjs/graphql';
 
 import { CreatePropertyInput } from './dto/create-property.input';
 import { PaginationInput } from './dto/pagination.input';
@@ -15,11 +23,18 @@ export class PropertyResolver {
 
   @Query(() => [Property], { name: 'properties' })
   findAll(
-    @Args('pagination', { type: () => PaginationInput, nullable: true }) pagination?: PaginationInput,
-    @Args('filter', { type: () => PropertyFilterInput, nullable: true }) filter?: PropertyFilterInput,
-    @Args('sort', { type: () => PropertySortInput, nullable: true }) sort?: PropertySortInput,
+    @Args('pagination', { type: () => PaginationInput, nullable: true })
+    pagination?: PaginationInput,
+    @Args('filter', { type: () => PropertyFilterInput, nullable: true })
+    filter?: PropertyFilterInput,
+    @Args('sort', { type: () => PropertySortInput, nullable: true })
+    sort?: PropertySortInput,
   ) {
-    return this.propertyService.findAll(pagination ?? new PaginationInput(), filter, sort);
+    return this.propertyService.findAll(
+      pagination ?? new PaginationInput(),
+      filter,
+      sort,
+    );
   }
 
   @Query(() => Property, { name: 'property', nullable: true })

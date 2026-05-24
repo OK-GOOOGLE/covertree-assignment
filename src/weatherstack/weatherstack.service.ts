@@ -1,4 +1,9 @@
-import { HttpException, Injectable, InternalServerErrorException, ServiceUnavailableException } from '@nestjs/common';
+import {
+  HttpException,
+  Injectable,
+  InternalServerErrorException,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import axios from 'axios';
 
@@ -26,9 +31,12 @@ export class WeatherstackService {
     const query = `${street}, ${city}, ${state} ${zipCode}, US`;
 
     try {
-      const { data } = await axios.get<WeatherstackResponse>(`${this.baseUrl}/current`, {
-        params: { access_key: this.apiKey, query },
-      });
+      const { data } = await axios.get<WeatherstackResponse>(
+        `${this.baseUrl}/current`,
+        {
+          params: { access_key: this.apiKey, query },
+        },
+      );
 
       if (data.error) {
         throw new InternalServerErrorException(

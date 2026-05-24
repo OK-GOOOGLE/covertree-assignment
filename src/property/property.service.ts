@@ -24,11 +24,13 @@ export class PropertyService {
     sort?: PropertySortInput,
   ): Promise<PropertyEntity[]> {
     const where: Prisma.PropertyWhereInput = {
-      ...(filter?.city && { city: { contains: filter.city, mode: 'insensitive' } }),
+      ...(filter?.city && {
+        city: { contains: filter.city, mode: 'insensitive' },
+      }),
       ...(filter?.state && { state: filter.state }),
       ...(filter?.zipCode && { zipCode: filter.zipCode }),
     };
-    
+
     return this.prisma.property.findMany({
       where,
       take: pageSize,
@@ -53,7 +55,9 @@ export class PropertyService {
       );
     } catch {
       // discuss property creation without coordinates
-      console.warn('Weatherstack service is  unavailable - creating property without weather and coordinate fields');
+      console.warn(
+        'Weatherstack service is  unavailable - creating property without weather and coordinate fields',
+      );
     }
 
     return this.prisma.property.create({
@@ -70,7 +74,10 @@ export class PropertyService {
     try {
       return await this.prisma.property.delete({ where: { id } });
     } catch (error) {
-      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === PRISM_ERR_RECORD_NOT_FOUND) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === PRISM_ERR_RECORD_NOT_FOUND
+      ) {
         throw new NotFoundException(`Property ${id} not found`);
       }
       throw error;
