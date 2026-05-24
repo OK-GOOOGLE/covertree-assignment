@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { Prisma, Property as PropertyEntity } from '@prisma/client';
 
 import { PrismaService } from '../prisma/prisma.service';
@@ -13,6 +13,8 @@ const PRISM_ERR_RECORD_NOT_FOUND = 'P2025';
 
 @Injectable()
 export class PropertyService {
+  private readonly logger = new Logger(PropertyService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly weatherstack: WeatherstackService,
@@ -54,10 +56,7 @@ export class PropertyService {
         input.zipCode,
       );
     } catch {
-      // discuss property creation without coordinates
-      console.warn(
-        'Weatherstack service is  unavailable - creating property without weather and coordinate fields',
-      );
+      this.logger.warn('Weatherstack unavailable - creating property without weather data');
     }
 
     return this.prisma.property.create({

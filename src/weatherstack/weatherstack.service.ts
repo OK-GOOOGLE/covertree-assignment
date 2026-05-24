@@ -1,7 +1,7 @@
 import {
+  BadGatewayException,
   HttpException,
   Injectable,
-  InternalServerErrorException,
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -35,13 +35,12 @@ export class WeatherstackService {
         `${this.baseUrl}/current`,
         {
           params: { access_key: this.apiKey, query },
+          timeout: 5000,
         },
       );
 
       if (data.error) {
-        throw new InternalServerErrorException(
-          `Weatherstack error: ${data.error.info}`,
-        );
+        throw new BadGatewayException(`Weatherstack error: ${data.error.info}`);
       }
 
       return {

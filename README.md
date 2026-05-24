@@ -38,6 +38,8 @@ npm run start:dev
 
 GraphQL playground: http://localhost:3000/graphql
 
-## My assumption
+## My assumptions and notes
 
-- TBD: upon WeatherStack failure/unavailability - the property will be created with weatherData and lat, lon as `null`
+- Upon WeatherStack failure/unavailability - the property will be created with weatherData and lat, lon as `null`
+- GraphQL introspection is enabled and might leak in production build. In real world it would be guarded with smth like : `introspection: process.env.NODE_ENV !== 'production'`.
+- api and db key are stored in env file. in real life it would be fetched from secure place like aws secrets manager.
