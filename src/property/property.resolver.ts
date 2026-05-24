@@ -1,7 +1,10 @@
 import type { Property as PropertyEntity } from '@prisma/client';
-import { Args, ID, Int, Mutation, Parent, Query, ResolveField, Resolver } from '@nestjs/graphql';
+import { Args, ID, Mutation, Parent, Query, ResolveField, Resolver } from '@nestjs/graphql';
 
-import { CreatePropertyInput } from './create-property.input';
+import { CreatePropertyInput } from './models/create-property.input';
+import { PaginationInput } from './models/pagination.input';
+import { PropertyFilterInput } from './models/property-filter.input';
+import { PropertySortInput } from './models/property-sort.input';
 import { PropertyService } from './property.service';
 import { Property } from './models/property.model';
 import { WeatherData } from './models/weather-data.model';
@@ -12,10 +15,11 @@ export class PropertyResolver {
 
   @Query(() => [Property], { name: 'properties' })
   findAll(
-    @Args('page', { type: () => Int, nullable: true, defaultValue: 1 }) page: number,
-    @Args('pageSize', { type: () => Int, nullable: true, defaultValue: 20 }) pageSize: number,
+    @Args('pagination', { type: () => PaginationInput, nullable: true }) pagination?: PaginationInput,
+    @Args('filter', { type: () => PropertyFilterInput, nullable: true }) filter?: PropertyFilterInput,
+    @Args('sort', { type: () => PropertySortInput, nullable: true }) sort?: PropertySortInput,
   ) {
-    return this.propertyService.findAll(page, pageSize);
+    return this.propertyService.findAll(pagination ?? new PaginationInput(), filter, sort);
   }
 
   @Query(() => Property, { name: 'property', nullable: true })
@@ -35,6 +39,6 @@ export class PropertyResolver {
 
   @ResolveField('weatherData', () => WeatherData, { nullable: true })
   resolveWeatherData(@Parent() property: PropertyEntity): WeatherData | null {
-    return property.weatherData as unknown as WeatherData | null;
+    return property.weatherData as WeatherData | null;
   }
 }

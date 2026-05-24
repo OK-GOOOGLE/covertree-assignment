@@ -3,8 +3,13 @@ import { Prisma, Property as PropertyEntity } from '@prisma/client';
 
 import { PrismaService } from '../prisma/prisma.service';
 import { WeatherstackService } from '../weatherstack/weatherstack.service';
-import { CreatePropertyInput } from './create-property.input';
+import { CreatePropertyInput } from './models/create-property.input';
+import { PaginationInput } from './models/pagination.input';
+import { PropertyFilterInput } from './models/property-filter.input';
+import { PropertySortInput, SortOrder } from './models/property-sort.input';
 import { WeatherstackResult } from '../weatherstack/types/weatherstack.types';
+
+const PRISM_ERR_RECORD_NOT_FOUND = 'P2025';
 
 @Injectable()
 export class PropertyService {
@@ -13,11 +18,22 @@ export class PropertyService {
     private readonly weatherstack: WeatherstackService,
   ) {}
 
-  async findAll(page: number, pageSize: number): Promise<PropertyEntity[]> {
+  async findAll(
+    { page, pageSize }: PaginationInput,
+    filter?: PropertyFilterInput,
+    sort?: PropertySortInput,
+  ): Promise<PropertyEntity[]> {
+    const where: Prisma.PropertyWhereInput = {
+      ...(filter?.city && { city: { contains: filter.city, mode: 'insensitive' } }),
+      ...(filter?.state && { state: filter.state.toUpperCase() }),
+      ...(filter?.zipCode && { zipCode: filter.zipCode }),
+    };
+    
     return this.prisma.property.findMany({
+      where,
       take: pageSize,
       skip: (page - 1) * pageSize,
-      orderBy: { createdAt: 'desc' },
+      orderBy: { [sort?.field ?? 'createdAt']: sort?.order ?? SortOrder.DESC },
     });
   }
 
@@ -36,6 +52,7 @@ export class PropertyService {
         input.zipCode,
       );
     } catch {
+      // discuss property creation without coordinates
       console.warn('Weatherstack service is  unavailable - creating property without weather and coordinate fields');
     }
 
@@ -53,7 +70,7 @@ export class PropertyService {
     try {
       return await this.prisma.property.delete({ where: { id } });
     } catch (error) {
-      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === PRISM_ERR_RECORD_NOT_FOUND) {
         throw new NotFoundException(`Property ${id} not found`);
       }
       throw error;

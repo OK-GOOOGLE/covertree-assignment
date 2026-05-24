@@ -20,5 +20,7 @@ model Property {
 
   createdAt   DateTime  @default(now())
 
+  @@index([state, zipCode])
+  @@index([createdAt])
   @@map("properties")
 }
