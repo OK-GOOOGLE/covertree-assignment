@@ -3,10 +3,10 @@ import { Prisma, Property as PropertyEntity } from '@prisma/client';
 
 import { PrismaService } from '../prisma/prisma.service';
 import { WeatherstackService } from '../weatherstack/weatherstack.service';
-import { CreatePropertyInput } from './models/create-property.input';
-import { PaginationInput } from './models/pagination.input';
-import { PropertyFilterInput } from './models/property-filter.input';
-import { PropertySortInput, SortOrder } from './models/property-sort.input';
+import { CreatePropertyInput } from './dto/create-property.input';
+import { PaginationInput } from './dto/pagination.input';
+import { PropertyFilterInput } from './dto/property-filter.input';
+import { PropertySortInput, SortOrder } from './dto/property-sort.input';
 import { WeatherstackResult } from '../weatherstack/types/weatherstack.types';
 
 const PRISM_ERR_RECORD_NOT_FOUND = 'P2025';

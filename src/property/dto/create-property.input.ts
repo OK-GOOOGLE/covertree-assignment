@@ -2,7 +2,7 @@ import { Field, InputType } from '@nestjs/graphql';
 import { Transform } from 'class-transformer';
 import { IsIn, IsString, Matches, MaxLength, MinLength } from 'class-validator';
 
-import { US_STATES } from './us-states';
+import { US_STATES } from '../constants/us-states';
 
 @InputType()
 export class CreatePropertyInput {

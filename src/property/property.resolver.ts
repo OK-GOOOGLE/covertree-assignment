@@ -1,10 +1,10 @@
 import type { Property as PropertyEntity } from '@prisma/client';
 import { Args, ID, Mutation, Parent, Query, ResolveField, Resolver } from '@nestjs/graphql';
 
-import { CreatePropertyInput } from './models/create-property.input';
-import { PaginationInput } from './models/pagination.input';
-import { PropertyFilterInput } from './models/property-filter.input';
-import { PropertySortInput } from './models/property-sort.input';
+import { CreatePropertyInput } from './dto/create-property.input';
+import { PaginationInput } from './dto/pagination.input';
+import { PropertyFilterInput } from './dto/property-filter.input';
+import { PropertySortInput } from './dto/property-sort.input';
 import { PropertyService } from './property.service';
 import { Property } from './models/property.model';
 import { WeatherData } from './models/weather-data.model';
